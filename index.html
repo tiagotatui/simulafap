@@ -121,6 +121,13 @@ textarea{min-height:70px;resize:vertical;line-height:1.4}
 .sumtx b{display:block;color:var(--ink);font-size:16px;font-weight:750}
 .go{min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--cad);color:#fff;font-weight:800;font-size:16.5px;cursor:pointer;font-stretch:110%;white-space:nowrap}
 .go:disabled{opacity:.55;cursor:wait}
+.imgs{display:grid;gap:8px}
+.imc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:8px}
+.imc img{width:64px;height:64px;object-fit:cover;border-radius:6px;background:#fff}
+.imc .r{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:6px}
+.imc select,.imc input{min-height:38px;font-size:14px;padding:6px 8px}
+.imc .x{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute)}
+.imc .x button{border:0;background:none;color:#c92a2a;font-weight:650;cursor:pointer;padding:4px 0}
 .warn{margin:0 14px 10px;padding:10px 12px;border-radius:9px;background:color-mix(in srgb,#e4002b 12%,transparent);font-size:14px;display:none}
 </style>
 <nav class="mtabs" id="mtabs" role="tablist">
@@ -161,8 +168,21 @@ textarea{min-height:70px;resize:vertical;line-height:1.4}
         <div class="conts" id="conts"></div>
       </div>
     </section>
-    <section class="step" data-step="5">
-      <button class="sh" type="button"><span class="n">5</span><span class="stt">Quantidade e dificuldade<span class="sum" id="sum5"></span></span><span class="chev"></span></button>
+    <section class="step opt" data-step="5">
+      <button class="sh" type="button"><span class="n">5</span><span class="stt">Imagens e recursos visuais<span class="sum" id="sum5"></span></span><span class="chev"></span></button>
+      <div class="sb">
+        <span class="lbl">Recursos automáticos da IA</span>
+        <label class="chk"><input type="checkbox" id="visGraf" checked> Gráficos e tabelas de dados</label>
+        <label class="chk"><input type="checkbox" id="visBand" checked> Bandeiras de países</label>
+        <label class="chk"><input type="checkbox" id="visFoto" checked> Fotos de lugares e objetos (Wikimedia Commons)</label>
+        <span class="lbl">Questões a partir das suas imagens</span>
+        <p class="hint" style="margin-top:0">Envie tirinhas, charges, mapas, fotos ou páginas do livro. A IA lê a imagem e escreve as questões sobre ela; a imagem sai impressa com o crédito.</p>
+        <div id="imgList" class="imgs"></div>
+        <label class="lbtn" style="display:inline-flex;align-items:center;margin-top:8px">Adicionar imagens<input type="file" id="imgIn" accept="image/png,image/jpeg,image/webp" multiple></label>
+      </div>
+    </section>
+    <section class="step" data-step="6">
+      <button class="sh" type="button"><span class="n">6</span><span class="stt">Quantidade e dificuldade<span class="sum" id="sum6"></span></span><span class="chev"></span></button>
       <div class="sb">
         <label class="lbl" for="qtd">Questões</label>
         <div class="row"><input type="range" id="qtd" min="5" max="45" step="5" value="10"><span class="num" id="qtdv">10</span></div>
@@ -172,8 +192,8 @@ textarea{min-height:70px;resize:vertical;line-height:1.4}
         <textarea id="temas" placeholder="Ex.: dar ênfase à interpretação de gráficos; evitar cálculos longos"></textarea>
       </div>
     </section>
-    <section class="step opt" data-step="6">
-      <button class="sh" type="button"><span class="n">6</span><span class="stt">Cabeçalho<span class="sum" id="sum6"></span></span><span class="chev"></span></button>
+    <section class="step opt" data-step="7">
+      <button class="sh" type="button"><span class="n">7</span><span class="stt">Cabeçalho<span class="sum" id="sum7"></span></span><span class="chev"></span></button>
       <div class="sb">
         <span class="lbl">Logo da escola</span>
         <div class="logo"><div class="ph" id="logoPh"><em>sem logo</em></div><label class="lbtn">Enviar imagem<input type="file" id="logoIn" accept="image/png,image/jpeg,image/webp"></label><button class="lbtn" type="button" id="logoDel" hidden>Sem logo</button><button class="lbtn" type="button" id="logoDef" hidden>Usar a da escola</button></div>
@@ -187,8 +207,8 @@ textarea{min-height:70px;resize:vertical;line-height:1.4}
         </div>
       </div>
     </section>
-    <section class="step opt" data-step="7">
-      <button class="sh" type="button"><span class="n">7</span><span class="stt">Impressão<span class="sum" id="sum7"></span></span><span class="chev"></span></button>
+    <section class="step opt" data-step="8">
+      <button class="sh" type="button"><span class="n">8</span><span class="stt">Impressão<span class="sum" id="sum8"></span></span><span class="chev"></span></button>
       <div class="sb">
         <div class="vers" aria-hidden="true"><span style="background:#1f56c4;color:#fff">1</span><span style="background:#f2c200;color:#111">2</span><span style="background:#e0579a;color:#fff">3</span><span style="background:#fff;color:#111">4</span></div>
         <p class="hint">Sempre 4 versões embaralhadas, uma por cor: Azul, Amarelo, Rosa e Branco, cada uma com cartão-resposta e gabarito próprios.</p>
@@ -257,6 +277,9 @@ textarea{min-height:70px;resize:vertical;line-height:1.4}
 .cols{column-gap:30px;column-rule:1px solid #222}
 @container (min-width:620px){.cols{column-count:2}}
 .q{break-inside:avoid;margin:0 0 22px;position:relative}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:8px;background:#111;color:#fff;font-family:Archivo,sans-serif;padding:6px 10px;margin:0 0 12px;border-left:7px solid var(--a);border-radius:2px}
+.sec span{font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.sec small{font-size:12px;opacity:.85;white-space:nowrap}
 .qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:Archivo,sans-serif;margin-bottom:6px;padding-bottom:4px;border-bottom:1.5px solid #111}
 .qh b{font-weight:800;font-size:15px;font-stretch:112%}
 .tag{font-size:12px;color:#333;border-radius:99px;padding:1px 9px 1px 8px;background:color-mix(in srgb,var(--a,#888) 14%,#fff);display:inline-flex;align-items:center;gap:5px}
@@ -267,6 +290,22 @@ textarea{min-height:70px;resize:vertical;line-height:1.4}
 .tb{white-space:pre-wrap;font-size:14.5px;margin-bottom:2px}
 .fo{font-size:12px;color:#555;text-align:right;margin-bottom:8px;font-style:italic}
 .en{white-space:pre-wrap;margin:6px 0 8px}
+.fig{margin:6px 0 8px;text-align:center}
+.fig img,.fig svg{max-width:100%;max-height:300px;height:auto;display:inline-block}
+.fig .cr{font-size:11.5px;color:#555;font-style:italic;text-align:right;margin-top:2px}
+.fig .cr:empty::before{content:attr(data-ph);color:#aaa}
+.fig .ve{font:12.5px Archivo,sans-serif;color:#444;background:#f3f4f6;border-radius:4px;padding:6px 8px;text-align:left}
+.fops{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:6px;font:12px Archivo,sans-serif}
+.fops button{border:1.5px solid #ccc;border-radius:6px;padding:0;background:#fff;cursor:pointer;line-height:0}
+.fops button[aria-pressed=true]{border-color:#1f56c4;box-shadow:0 0 0 2px #1f56c4}
+.fops img{width:64px;height:48px;object-fit:cover;border-radius:4px}
+.fops .nf{padding:0 8px;line-height:48px;font:600 12px Archivo,sans-serif;color:#333}
+.tw{margin:6px 0 8px}
+.tt{font:700 13px Archivo,sans-serif;margin-bottom:4px;text-align:center}
+.tsc{overflow-x:auto}
+.dt{border-collapse:collapse;width:100%;font:13px/1.3 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.dt th,.dt td{border:1px solid #333;padding:4px 6px;text-align:center}
+.dt th{background:#eceff3;font-weight:700}
 .alts{list-style:none;margin:0;padding:0}
 .alts li{display:grid;grid-template-columns:2.1em minmax(0,1fr);margin:3px 0}
 .L{font-family:Archivo,sans-serif;font-weight:750;font-size:14px;padding-top:1px}
@@ -355,20 +394,22 @@ let CUR=null;
 
 const EXEMPLO=[
  {modelo:'enem',disciplina:'Matemática',conteudo:'Volume de cilindros',bncc:'EM13MAT309',texto_base:'Para a horta da escola, foi instalado um reservatório cilíndrico com 2 m de raio interno e 3 m de altura, que será completamente cheio com água da chuva.',fonte:'',enunciado:'Considerando π = 3,14 e que 1 m³ corresponde a 1 000 litros, a capacidade do reservatório é de',alternativas:['12 000 litros.','18 840 litros.','37 680 litros.','75 360 litros.','150 720 litros.'],correta:2,resolucao:'V = π·r²·h = 3,14 · 2² · 3 = 37,68 m³, ou seja, 37 680 litros. A alternativa 18 840 vem de usar o raio sem elevar ao quadrado (3,14 · 2 · 3); 75 360 vem de usar o diâmetro no lugar do raio na conta 2·r·h.'},
- {modelo:'enem',disciplina:'Biologia',conteudo:'Ciclo do nitrogênio',bncc:'',texto_base:'Em uma horta escolar, os alunos observaram que o milho cresceu mais nos canteiros onde, na estação anterior, haviam cultivado feijão, mesmo sem adubação extra.',fonte:'',enunciado:'Esse resultado se explica porque o cultivo do feijão',alternativas:['aumenta a quantidade de gás carbônico disponível no solo para a fotossíntese do milho.','deixa no solo compostos nitrogenados produzidos por bactérias associadas às suas raízes.','elimina do solo os fungos decompositores que competem com o milho por nutrientes.','reduz a acidez do solo ao liberar cálcio absorvido da atmosfera.','transfere ao milho, por meio das raízes, genes de resistência a pragas.'],correta:1,resolucao:'Leguminosas como o feijão vivem em associação com bactérias do gênero Rhizobium, que fixam o nitrogênio atmosférico em nódulos das raízes. Os restos da cultura deixam o solo mais rico em compostos nitrogenados, aproveitados pelo milho.'},
+ {modelo:'enem',disciplina:'Biologia',conteudo:'Ciclo do nitrogênio',bncc:'',texto_base:'Em uma horta escolar, os alunos observaram que o milho cresceu mais nos canteiros onde, na estação anterior, haviam cultivado feijão, mesmo sem adubação extra.',fonte:'',tabela:{titulo:'Altura média do milho na colheita',cabecalho:['Canteiro','Altura média (cm)'],linhas:[['Cultivado antes com feijão','182'],['Sem cultivo anterior','141']]},enunciado:'Esse resultado se explica porque o cultivo do feijão',alternativas:['aumenta a quantidade de gás carbônico disponível no solo para a fotossíntese do milho.','deixa no solo compostos nitrogenados produzidos por bactérias associadas às suas raízes.','elimina do solo os fungos decompositores que competem com o milho por nutrientes.','reduz a acidez do solo ao liberar cálcio absorvido da atmosfera.','transfere ao milho, por meio das raízes, genes de resistência a pragas.'],correta:1,resolucao:'Leguminosas como o feijão vivem em associação com bactérias do gênero Rhizobium, que fixam o nitrogênio atmosférico em nódulos das raízes. Os restos da cultura deixam o solo mais rico em compostos nitrogenados, aproveitados pelo milho.'},
  {modelo:'uem',disciplina:'Física',conteudo:'Movimento Uniformemente Variado',bncc:'EM13CNT301',texto_base:'',fonte:'',enunciado:'Um carro parte do repouso e acelera de modo constante a 2 m/s² durante 5 s em uma pista retilínea. Sobre esse movimento, assinale o que for correto.',proposicoes:[{texto:'Ao final dos 5 s, a velocidade do carro é de 10 m/s.',correta:true},{texto:'A distância percorrida nos 5 s é de 50 m.',correta:false},{texto:'O movimento é uniformemente variado.',correta:true},{texto:'A velocidade média nos 5 s é de 5 m/s.',correta:true},{texto:'O gráfico da posição em função do tempo é uma reta.',correta:false}],resolucao:'v = a·t = 10 m/s (01 correta). d = a·t²/2 = 25 m (02 errada). Aceleração constante caracteriza o MUV (04 correta). v média = 25/5 = 5 m/s (08 correta). No MUV, s(t) é uma parábola (16 errada). Soma: 01 + 04 + 08 = 13.'},
  {modelo:'enem',disciplina:'Língua Portuguesa',conteudo:'Coesão e conectivos',bncc:'',texto_base:'O aplicativo prometia organizar a semana dos estudantes. Ainda que fosse gratuito, poucos o mantinham instalado depois do primeiro mês: as notificações constantes, em vez de ajudar, transformavam a rotina numa sequência de alarmes.',fonte:'Texto elaborado para fins didáticos.',enunciado:'No texto, a expressão "Ainda que" introduz uma ideia de',alternativas:['causa.','concessão.','finalidade.','condição.','proporção.'],correta:1,resolucao:'"Ainda que fosse gratuito" apresenta um fato que poderia levar as pessoas a manter o aplicativo, mas que não impede o resultado contrário: é uma oração concessiva.'}
 ];
+EXEMPLO.sort((a,b)=>DORDER.indexOf(a.disciplina)-DORDER.indexOf(b.disciplina));
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 
-let S={serie:'EM1',modelos:['enem'],disc:['Língua Portuguesa','Matemática','Biologia','Física','História','Geografia'],bim:['1'],off:[],on:[],qtd:10,dif:'mista',temas:'',escola:'Colégio Adventista do Paraná',prof:'',turma:'',data:today(),dur:'2h30',gab:true,res:true,car:true,showAns:true,logo:'',questoes:EXEMPLO.map(q=>JSON.parse(JSON.stringify(q))),qSerie:'EM1',exemplo:true};
+let S={serie:'EM1',modelos:['enem'],disc:['Língua Portuguesa','Matemática','Biologia','Física','História','Geografia'],bim:['1'],off:[],on:[],qtd:10,dif:'mista',temas:'',escola:'Colégio Adventista do Paraná',prof:'',turma:'',data:today(),dur:'2h30',gab:true,res:true,car:true,showAns:true,logo:'',vis:{graf:true,band:true,foto:true},imgs:[],questoes:EXEMPLO.map(q=>JSON.parse(JSON.stringify(q))),qSerie:'EM1',exemplo:true};
 const KEY='gerador-simulados.v2';
 let busy=false,ctrl=null,saveT=0;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},300)}
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){
+  try{const leve={...S,questoes:S.questoes.map(q=>q.imagem&&!q.imagem.up?{...q,imagem:null}:q)};localStorage.setItem(KEY,JSON.stringify(leve))}catch(e2){}}},300)}
 function load(d){try{const raw=d&&d.questoes?d:JSON.parse(localStorage.getItem(KEY)||'null');if(raw&&raw.questoes)S={...S,...raw};if(S.escola==='Colégio FAP')S.escola='Colégio Adventista do Paraná'}catch(e){}}
 
 const MQ=q=>MODELOS[q.modelo]||MODELOS.enem;
@@ -421,7 +462,13 @@ function paintCfg(){
   for(const k of ['temas','escola','prof','turma','data','dur'])$(k).value=S[k]||'';
   $('optGab').checked=S.gab;$('optRes').checked=S.res;$('optCar').checked=S.car;$('showAns').checked=S.showAns;
   $('logoPh').innerHTML=LOGO()?`<img alt="Logo da escola" src="${LOGO()}">`:'<em>sem logo</em>';$('logoDel').hidden=!LOGO();$('logoDef').hidden=!S.logo||!defLogo;
+  $('visGraf').checked=!!S.vis.graf;$('visBand').checked=!!S.vis.band;$('visFoto').checked=!!S.vis.foto;
+  paintImgs();
   paintSteps();
+}
+function paintImgs(){
+  const ds=discsDaSerie();
+  $('imgList').innerHTML=S.imgs.map((m,k)=>`<div class="imc" data-im="${k}"><img alt="" src="${m.src}"><div><div class="r"><select data-f="disc" aria-label="Disciplina">${ds.map(d=>`<option ${d===m.disc?'selected':''}>${esc(d)}</option>`).join('')}${ds.includes(m.disc)?'':`<option selected>${esc(m.disc)}</option>`}</select><select data-f="n" aria-label="Questões">${[1,2,3].map(n=>`<option value="${n}" ${+m.n===n?'selected':''}>${n} q.</option>`).join('')}</select></div><input class="inp" data-f="cred" placeholder="Crédito (ex.: Alexandre Beck, Armandinho)" value="${esc(m.cred||'')}" style="margin-top:6px"><div class="x"><span>${ds.includes(m.disc)?'':'Disciplina fora desta série'}</span><button type="button" data-rm="${k}">Remover</button></div></div></div>`).join('')||'<p class="hint" style="margin:0">Nenhuma imagem enviada.</p>';
 }
 function counts(){
   const D=S.disc.slice().sort((a,b)=>DORDER.indexOf(a)-DORDER.indexOf(b)),c={};
@@ -444,9 +491,10 @@ function paintSteps(){
   const bims=S.bim.slice().sort().map(b=>b+'º').join(', ');
   const sums={1:serieNome(S.serie),2:ms,3:S.disc.length?`${S.disc.length} disciplina${S.disc.length>1?'s':''}`:'nenhuma',
     4:lv==='EM'?(S.bim.length?`${bims} bim. · ${nc} conteúdos`:'escolha os bimestres'):(nc?`${nc} conteúdos marcados`:'ano todo'),
-    5:`${S.qtd} questões · ${DIFS.find(x=>x[0]===S.dif)[1]}`,6:S.escola||'—',7:['4 versões',S.gab&&'gabarito',S.car&&'cartão'].filter(Boolean).join(' · ')};
-  for(let i=1;i<=7;i++){$('sum'+i).textContent=sums[i]}
-  document.querySelectorAll('.step').forEach(el=>{const n=+el.dataset.step;el.classList.toggle('open',n===openStep);el.classList.toggle('done',n<=5&&n!==openStep);el.querySelector('.sh').setAttribute('aria-expanded',n===openStep)});
+    5:[S.imgs.length?`${S.imgs.length} imagem${S.imgs.length>1?'ns':''} · ${nImgQ()} questões`:'',['graf','band','foto'].filter(k=>S.vis[k]).length?'recursos automáticos':'sem recursos automáticos'].filter(Boolean).join(' · '),
+    6:`${S.qtd} questões · ${DIFS.find(x=>x[0]===S.dif)[1]}`,7:S.escola||'—',8:['4 versões',S.gab&&'gabarito',S.car&&'cartão'].filter(Boolean).join(' · ')};
+  for(let i=1;i<=8;i++){$('sum'+i).textContent=sums[i]}
+  document.querySelectorAll('.step').forEach(el=>{const n=+el.dataset.step;el.classList.toggle('open',n===openStep);el.classList.toggle('done',n<=6&&n!==openStep);el.querySelector('.sh').setAttribute('aria-expanded',n===openStep)});
   $('sumtx').innerHTML=`<b>${S.qtd} questões · ${esc(serieNome(S.serie))}</b>${S.disc.length} disciplina${S.disc.length===1?'':'s'} · ${esc(ms)}`;
 }
 const openD=new Set();
@@ -472,15 +520,93 @@ function paintConts(){
 }
 
 /* ---------- folha ---------- */
-function qHTML(q,i){
+function tabHTML(t,i,ed){if(!t)return '';const ce=(k,v)=>ed?`<span contenteditable data-k="${i}.tabela.${k}">${esc(v)}</span>`:esc(v);
+  return `<div class="tw">${t.titulo?`<div class="tt">${ed?ce('t',t.titulo):esc(t.titulo)}</div>`:''}<div class="tsc"><table class="dt"><thead><tr>${t.cabecalho.map((c,k)=>`<th>${ce('h'+k,c)}</th>`).join('')}</tr></thead><tbody>${t.linhas.map((l,r)=>`<tr>${l.map((c,k)=>`<td>${ce(r+'_'+k,c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
+function limpaTab(t){
+  if(!t||!Array.isArray(t.cabecalho)||!Array.isArray(t.linhas))return null;
+  const cab=t.cabecalho.slice(0,6).map(x=>String(x??''));if(cab.length<1)return null;
+  const lin=t.linhas.filter(Array.isArray).slice(0,12).map(l=>cab.map((_,k)=>String(l[k]??'')));if(!lin.length)return null;
+  return {titulo:String(t.titulo||'').slice(0,160),cabecalho:cab,linhas:lin};
+}
+const nImgQ=()=>S.imgs.reduce((t,m)=>t+(+m.n||1),0);
+const uid=()=>Math.random().toString(36).slice(2,9);
+function lerImagem(file,max=1024){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);
+    const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok({src:cv.toDataURL('image/jpeg',.85),w:cv.width,h:cv.height})};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('imagem inválida'))};im.src=u})}
+function urlParaDataURL(url,max=900,png=false){return new Promise((ok,no)=>{const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>{try{const W0=im.naturalWidth||640,H0=im.naturalHeight||480,k=Math.min(1,max/Math.max(W0,H0)),cv=document.createElement('canvas');cv.width=Math.round(W0*k);cv.height=Math.round(H0*k);
+    const cx=cv.getContext('2d');if(!png){cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)}cx.drawImage(im,0,0,cv.width,cv.height);ok({src:png?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',.85),w:cv.width,h:cv.height})}catch(e){no(e)}};
+  im.onerror=()=>no(new Error('não carregou'));im.src=url})}
+const PAISES={};
+async function bandeira(cod){const c=String(cod||'').toLowerCase().replace(/[^a-z]/g,'').slice(0,2);if(c.length!==2)return null;
+  const r=await urlParaDataURL(`https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/4x3/${c}.svg`,640,true);return {...r,credito:'Bandeira'+(PAISES[c]?' de '+PAISES[c]:'')}}
+const PAL=['#222','#8a8a8a','#c9c9c9'];
+function limpaGraf(g){
+  if(!g||!['barras','linhas','setores'].includes(g.tipo))return null;
+  const rot=(Array.isArray(g.rotulos)?g.rotulos:[]).slice(0,12).map(x=>String(x??'').slice(0,24));if(rot.length<2)return null;
+  let ser=(Array.isArray(g.series)?g.series:[]).slice(0,g.tipo==='setores'?1:3).map(x=>({nome:String(x&&x.nome||'').slice(0,30),valores:rot.map((_,k)=>Number(String((x&&x.valores||[])[k]??'').replace(',','.')))}));
+  ser=ser.filter(x=>x.valores.every(Number.isFinite));if(!ser.length)return null;
+  return {tipo:g.tipo,titulo:String(g.titulo||'').slice(0,120),eixo_y:String(g.eixo_y||'').slice(0,40),rotulos:rot,series:ser};
+}
+function svgGraf(g){
+  const W=560,H=g.tipo==='setores'?300:320,e=esc,F='font-family="Arial,sans-serif"';
+  let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" ${F}><rect width="${W}" height="${H}" fill="#fff"/>`;
+  const top=g.titulo?30:12;if(g.titulo)o+=`<text x="${W/2}" y="18" font-size="14" font-weight="bold" text-anchor="middle">${e(g.titulo)}</text>`;
+  if(g.tipo==='setores'){
+    const v=g.series[0].valores.map(x=>Math.max(0,x)),tot=v.reduce((a,b)=>a+b,0)||1,cx=160,cy=top+(H-top)/2,r=Math.min(120,(H-top)/2-10);let a0=-Math.PI/2;
+    const greys=['#222','#555','#888','#aaa','#ccc','#e3e3e3','#444','#777','#999','#bbb','#ddd','#666'];
+    v.forEach((x,k)=>{const a1=a0+x/tot*2*Math.PI,big=a1-a0>Math.PI?1:0;
+      o+=`<path d="M${cx},${cy} L${(cx+r*Math.cos(a0)).toFixed(1)},${(cy+r*Math.sin(a0)).toFixed(1)} A${r},${r} 0 ${big} 1 ${(cx+r*Math.cos(a1)).toFixed(1)},${(cy+r*Math.sin(a1)).toFixed(1)} Z" fill="${greys[k%12]}" stroke="#fff" stroke-width="1.5"/>`;a0=a1});
+    g.rotulos.forEach((l,k)=>{const y=top+14+k*22;o+=`<rect x="310" y="${y-11}" width="14" height="14" fill="${greys[k%12]}" stroke="#000" stroke-width=".5"/><text x="332" y="${y}" font-size="13">${e(l)}: ${e(String(+(v[k]/tot*100).toFixed(1)).replace('.',','))}%</text>`});
+    return o+'</svg>';
+  }
+  const L=56,R=16,B=46,leg=g.series.length>1?22:0,T=top+leg,pw=W-L-R,ph=H-T-B;
+  const all=g.series.flatMap(x=>x.valores),mx=Math.max(0,...all),mn=Math.min(0,...all);
+  const step=(()=>{const raw=(mx-mn)/5||1,p=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p})();
+  const y0=Math.floor(mn/step)*step,y1=Math.ceil(mx/step)*step||step,Y=v=>T+ph-(v-y0)/(y1-y0)*ph;
+  for(let t=y0;t<=y1+1e-9;t+=step){const yy=Y(t).toFixed(1);o+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="#ddd"/><text x="${L-6}" y="${(+yy+4)}" font-size="11" text-anchor="end">${e(String(+t.toFixed(6)).replace('.',','))}</text>`}
+  o+=`<line x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}" stroke="#000"/><line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#000"/>`;
+  if(g.eixo_y)o+=`<text x="14" y="${T+ph/2}" font-size="11" text-anchor="middle" transform="rotate(-90 14 ${T+ph/2})">${e(g.eixo_y)}</text>`;
+  const n=g.rotulos.length,cw=pw/n;
+  g.rotulos.forEach((l,k)=>{o+=`<text x="${(L+cw*k+cw/2).toFixed(1)}" y="${T+ph+16}" font-size="${n>8?10:11}" text-anchor="middle">${e(l)}</text>`});
+  if(g.tipo==='barras'){const bw=Math.min(40,cw*.7/g.series.length);
+    g.series.forEach((s2,j)=>s2.valores.forEach((v,k)=>{const x=L+cw*k+cw/2-bw*g.series.length/2+bw*j,ya=Y(Math.max(v,0)),yb=Y(Math.min(v,0));
+      o+=`<rect x="${x.toFixed(1)}" y="${ya.toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(.5,yb-ya).toFixed(1)}" fill="${PAL[j]}" stroke="#000" stroke-width=".6"/>`;
+      if(g.series.length===1)o+=`<text x="${(x+bw/2-1).toFixed(1)}" y="${(ya-4).toFixed(1)}" font-size="10" text-anchor="middle">${e(String(v).replace('.',','))}</text>`}));
+  }else{const dash=['','6 4','2 3'];
+    g.series.forEach((s2,j)=>{const pts=s2.valores.map((v,k)=>`${(L+cw*k+cw/2).toFixed(1)},${Y(v).toFixed(1)}`);
+      o+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="${dash[j]}"/>`+pts.map(p=>`<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="3.2" fill="${j?'#fff':'#111'}" stroke="#111"/>`).join('')});
+  }
+  if(leg)g.series.forEach((s2,j)=>{const x=L+j*170;o+=g.tipo==='barras'?`<rect x="${x}" y="${top}" width="14" height="12" fill="${PAL[j]}" stroke="#000" stroke-width=".6"/>`:`<line x1="${x}" x2="${x+16}" y1="${top+6}" y2="${top+6}" stroke="#111" stroke-width="2" stroke-dasharray="${['','6 4','2 3'][j]}"/>`;o+=`<text x="${x+20}" y="${top+11}" font-size="12">${e(s2.nome)}</text>`});
+  return o+'</svg>';
+}
+function svgParaPNG(svg){return new Promise((ok,no)=>{const m=svg.match(/viewBox="0 0 (\d+) (\d+)"/),w=+m[1],h=+m[2],u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),im=new Image();
+  im.onload=()=>{const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok({src:cv.toDataURL('image/png'),w,h})};
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('gráfico'))};im.src=u})}
+function figHTML(q,i,qs,ed){
+  let h='';
+  if(q.grafico)h+=`<div class="fig">${svgGraf(q.grafico)}${ed?`<div class="qa" style="justify-content:center;margin:4px 0 0"><button type="button" data-act="rmgraf" data-i="${i}">Remover gráfico</button></div>`:''}</div>`;
+  if(q.imagem){
+    const prev=i>0&&qs[i-1].imagem&&q.imagem.id&&qs[i-1].imagem.id===q.imagem.id;
+    if(prev)h+=`<div class="fig"><div class="ve">Considere a imagem da questão ${pad(i)}.</div></div>`;
+    else h+=`<div class="fig"><img alt="${esc(q.imagem.alt||'')}" src="${q.imagem.src}">${ed?`<div class="cr" contenteditable data-k="${i}.imagem" data-ph="Fonte da imagem (toque para escrever)">${esc(q.imagem.credito||'')}</div>`:(q.imagem.credito?`<div class="cr">${esc(q.imagem.credito)}</div>`:'')}</div>`;
+  }
+  if(ed&&q.fotoOpcoes&&q.fotoOpcoes.length)h+=`<div class="fops">${q.fotoOpcoes.map((f,k)=>`<button type="button" data-act="foto" data-i="${i}" data-k="${k}" aria-pressed="${q.fotoSel===k}" title="${esc(f.autor||'')}"><img alt="" src="${esc(f.thumb)}"></button>`).join('')}<button type="button" data-act="foto" data-i="${i}" data-k="-1" aria-pressed="${q.fotoSel===-1}"><span class="nf">Sem foto</span></button></div>`;
+  return h;
+}
+function grupos(qs){const g={};let ini=0;for(let i=0;i<=qs.length;i++){if(i===qs.length||(i>0&&qs[i].disciplina!==qs[i-1].disciplina)){if(i>0)g[ini]={nome:qs[ini].disciplina,ini,fim:i-1};ini=i}}return g}
+const secTxt=(g)=>g.ini===g.fim?`Questão ${pad(g.ini+1)}`:`Questões ${pad(g.ini+1)} a ${pad(g.fim+1)}`;
+function secHTML(g){return g?`<div class="sec" style="--a:${HEX[areaOf(g.nome)[1]]||'#888'}"><span>${esc(g.nome)}</span><small>${secTxt(g)}</small></div>`:''}
+function qHTML(q,i,g,qs){
   const m=MQ(q),L=m.letras;
   const body=m.tipo==='soma'
     ?`<ol class="alts">${q.proposicoes.map((p,j)=>`<li class="${p.correta?'ok':''}"><span class="L">${pad(VALS[j])})</span><span contenteditable data-k="${i}.proposicoes.${j}">${esc(p.texto)}</span></li>`).join('')}</ol>`
     :`<ol class="alts">${q.alternativas.map((a,j)=>`<li class="${j===q.correta?'ok':''}"><span class="L">${L[j]})</span><span contenteditable data-k="${i}.alternativas.${j}">${esc(a)}</span></li>`).join('')}</ol>`;
-  return `<div class="q" data-i="${i}" style="--a:${HEX[areaOf(q.disciplina)[1]]||'#888'}"><div class="qh"><b>QUESTÃO ${pad(i+1)}</b><span class="tag">${esc(m.nome)} · ${esc(q.disciplina)}</span><span class="qa"><button type="button" data-act="swap" data-i="${i}">Trocar</button><button type="button" data-act="del" data-i="${i}">Excluir</button></span></div>`
+  return `<div class="q" data-i="${i}" style="--a:${HEX[areaOf(q.disciplina)[1]]||'#888'}">${secHTML(g)}<div class="qh"><b>QUESTÃO ${pad(i+1)}</b><span class="tag">${esc(m.nome)} · ${esc(q.disciplina)}</span><span class="qa"><button type="button" data-act="swap" data-i="${i}">Trocar</button>${q.imagem?`<button type="button" data-act="rmimg" data-i="${i}">Sem imagem</button>`:`<label class="qimg" style="font:600 13px Archivo,sans-serif;min-height:32px;padding:0 9px;border-radius:7px;border:1px solid #bbb;background:#fff;color:#222;cursor:pointer;display:inline-flex;align-items:center;position:relative;overflow:hidden">Imagem<input type="file" accept="image/png,image/jpeg,image/webp" data-up="${i}" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>`}<button type="button" data-act="del" data-i="${i}">Excluir</button></span></div>`
    +(q.texto_base?`<div class="tb" contenteditable data-k="${i}.texto_base">${esc(q.texto_base)}</div>`:'')
    +(q.fonte?`<div class="fo" contenteditable data-k="${i}.fonte">${esc(q.fonte)}</div>`:'')
-   +`<div class="en" contenteditable data-k="${i}.enunciado">${esc(q.enunciado)}</div>${body}</div>`;
+   +figHTML(q,i,qs||S.questoes,true)+tabHTML(q.tabela,i,true)+`<div class="en" contenteditable data-k="${i}.enunciado">${esc(q.enunciado)}</div>${body}</div>`;
 }
 const usados=qs=>[...new Set(qs.map(q=>q.modelo))].filter(k=>MODELOS[k]);
 function tituloDe(qs){const u=usados(qs).map(k=>MODELOS[k].nome);return {t:'SIMULADO · '+((SERIES.find(x=>x[0]===S.qSerie)||['','—'])[1]).toUpperCase(),sub:u.join(' · ')}}
@@ -505,7 +631,7 @@ function render(){
    +`<div class="idf"><div>Nome</div><div>Turma ${esc(S.turma)}</div><div>Data ${esc(dt)}</div></div>`
    +`<ol class="instr">${instrucoes(qs).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`;
   const sk=(busy&&pend)?pend.slice(qs.length).map((p,k)=>`<div class="q sk" style="--a:${HEX[areaOf(p.disciplina)[1]]||'#888'}"><div class="qh"><b>QUESTÃO ${pad(qs.length+k+1)}</b><span class="tag">${esc(MODELOS[p.modelo].nome)} · ${esc(p.disciplina)}</span></div><div class="wr">${k<5?'escrevendo…':'na fila'}${p.topico?' · '+esc(p.topico.t):''}</div><div class="bar1"></div><div class="bar1"></div><div class="bar2"></div></div>`).join(''):'';
-  h+=(qs.length||sk)?`<div class="cols">${qs.map((q,i)=>qHTML(q,i)).join('')}${sk}</div>`:`<p class="empty">Nenhuma questão ainda. Siga os passos do painel e toque em Gerar.</p>`;
+  h+=(qs.length||sk)?`<div class="cols">${(G=>qs.map((q,i)=>qHTML(q,i,G[i],qs)).join(''))(grupos(qs))}${sk}</div>`:`<p class="empty">Nenhuma questão ainda. Siga os passos do painel e toque em Gerar.</p>`;
   if(qs.length&&S.gab){
     h+=`<section class="gab"><h3>Gabarito</h3><div class="gg">${qs.map((q,i)=>`<span><b>${pad(i+1)}</b> ${esc(ans(q))}</span>`).join('')}</div>`
      +`<ol class="res">${qs.map(q=>`<li><b>${esc(q.disciplina)}</b>${q.conteudo?' · '+esc(q.conteudo):''}${q.bncc?' · BNCC '+esc(q.bncc):''}${S.res&&q.resolucao?'<br>'+esc(q.resolucao):''}</li>`).join('')}</ol></section>`;
@@ -547,11 +673,20 @@ function slotTxt(s,i){
   if(t&&t.e&&t.e.length)x+=` | Habilidades da Matriz do ENEM: ${t.e.join(', ')}`;
   return x;
 }
-function montarPrompt(slots,avoid){
+function regrasVisuais(img){
+  if(img)return `- TODAS as questões desta lista devem ser baseadas na IMAGEM ANEXADA, enviada pelo professor${img.cred?' (crédito: '+img.cred+')':''}. Cada questão deve exigir a leitura e a interpretação da imagem (elementos visuais, falas, humor, crítica, dados, legenda). Refira-se a ela como "a tirinha", "a charge", "o mapa", "a foto", "o gráfico" ou "a imagem", conforme o caso, sem transcrevê-la inteira no texto-base. Se a imagem tiver falas, considere-as. Inclua "descricao_imagem": uma frase objetiva descrevendo a imagem. Não use "tabela", "grafico", "bandeira" nem "foto_busca" nestas questões.`;
+  const v=S.vis||{},r=['- Nunca crie questão que dependa de uma figura que você não forneça pelos campos abaixo.'];
+  if(v.graf)r.push('- "tabela" (opcional): {"titulo":"...","cabecalho":["..."],"linhas":[["..."]]}, até 5 colunas e 8 linhas, dados coerentes com a resolução.','- "grafico" (opcional): {"tipo":"barras"|"linhas"|"setores","titulo":"...","eixo_y":"unidade","rotulos":["..."],"series":[{"nome":"...","valores":[números]}]}, até 12 rótulos e 3 séries (setores: 1 série); a questão deve exigir a leitura do gráfico e os números devem bater com a resolução.');
+  if(v.band)r.push('- "bandeira" (opcional): código ISO 3166-1 alfa-2 em minúsculas (ex.: "jp", "za", "br") quando a questão tratar de um país e a bandeira enriquecer o item (identidade nacional, símbolos, geopolítica); inclua também "nome_pais". Só afirme sobre a bandeira o que for certo.');
+  if(v.foto)r.push('- "foto_busca" (opcional): termo curto para buscar uma foto REAL no Wikimedia Commons (ex.: "Cristo Redentor", "Usina de Itaipu", "Pantanal", "Partenon", "célula vegetal microscópio"), quando a foto de um lugar, monumento, paisagem, obra ou objeto enriquecer a questão. A foto é ilustrativa: a questão deve continuar compreensível sem ela e não deve depender de detalhes que só a foto mostraria.');
+  if(v.graf||v.band||v.foto)r.push('- Use no máximo UM recurso visual por questão (tabela, gráfico, bandeira ou foto) e use recursos em cerca de metade das questões, onde fizerem sentido (Geografia e História: fotos, bandeiras, tabelas; Matemática e Ciências da Natureza: gráficos e tabelas; Linguagens: raramente).');
+  return r.join('\n');
+}
+function montarPrompt(slots,avoid,img){
   const lv=nivel(S.serie),us=[...new Set(slots.map(s=>s.modelo))];
   const temSoma=us.includes('uem'),temMc=us.some(k=>MODELOS[k].tipo==='mc');
   const ex=[];
-  if(temMc)ex.push('{"n":1,"disciplina":"...","modelo":"enem","conteudo":"...","bncc":"EM13CNT301","texto_base":"... ou vazio","fonte":"... ou vazio","enunciado":"...","alternativas":["...","...","...","...","..."],"correta":0,"resolucao":"..."}');
+  if(temMc)ex.push('{"n":1,"disciplina":"...","modelo":"enem","conteudo":"...","bncc":"EM13CNT301","texto_base":"... ou vazio","fonte":"... ou vazio","tabela":{"titulo":"...","cabecalho":["Ano","Valor"],"linhas":[["2020","12"],["2021","15"]]},"enunciado":"...","alternativas":["...","...","...","...","..."],"correta":0,"resolucao":"..."}');
   if(temSoma)ex.push('{"n":2,"disciplina":"...","modelo":"uem","conteudo":"...","bncc":"EM13CNT101","texto_base":"","fonte":"","enunciado":"...","proposicoes":[{"texto":"...","correta":true},{"texto":"...","correta":false},{"texto":"...","correta":false},{"texto":"...","correta":true},{"texto":"...","correta":false}],"resolucao":"..."}');
   return `Você é um elaborador experiente de itens de avaliação no Brasil. Crie ${slots.length} ${slots.length===1?'questão INÉDITA':'questões INÉDITAS'} para estudantes ${nivel(S.serie)==='EM'?'da':'do'} ${NOMESERIE[S.serie]} (${IDADE[S.serie]}), de uma escola do Paraná.
 Dificuldade: ${DIFTXT[S.dif]}.
@@ -568,6 +703,7 @@ Regras:
 - Somatório (UEM): exatamente 5 proposições, de 1 a 4 corretas, marcadas com "correta": true.
 - O texto-base, quando houver, deve ser original e escrito por você (ou dados aproximados apresentados como tal). Nunca invente citações atribuídas a autores, obras, jornais ou sites reais; nesses casos use "fonte": "Texto elaborado para fins didáticos.". Sem texto-base, deixe "texto_base" e "fonte" vazios.
 - Distratores plausíveis, baseados em erros comuns dos estudantes. Não use "todas as anteriores" nem "nenhuma das anteriores", e não faça uma alternativa depender da posição de outra.
+${regrasVisuais(img)}
 - Linguagem adequada à idade. Não use LaTeX nem Markdown; escreva matemática e química com símbolos Unicode simples (², √, π, ≤, H₂O).
 - Confira cálculos e fatos antes de responder.
 - "resolucao": explicação curta (2 a 4 frases) de por que a resposta está certa.
@@ -579,6 +715,11 @@ function clean(q,slot){
   if(!q||typeof q.enunciado!=='string'||!slot)return null;
   const m=MODELOS[slot.modelo];
   const o={modelo:slot.modelo,disciplina:slot.disciplina,conteudo:String(q.conteudo||(slot.topico&&slot.topico.t)||''),bncc:String(q.bncc||'').replace(/[^A-Z0-9.\-]/gi,'').slice(0,16),texto_base:String(q.texto_base||'').trim(),fonte:String(q.fonte||'').trim(),enunciado:q.enunciado.trim(),resolucao:String(q.resolucao||'').trim()};
+  const tb=limpaTab(q.tabela);if(tb)o.tabela=tb;
+  if(!slot.img){const gr=limpaGraf(q.grafico);if(gr&&S.vis.graf){o.grafico=gr;delete o.tabela}
+    if(!o.grafico&&!o.tabela){if(S.vis.band&&q.bandeira)o._band=String(q.bandeira);else if(S.vis.foto&&q.foto_busca)o._foto=String(q.foto_busca).slice(0,80)}
+    if(q.nome_pais)o._pais=String(q.nome_pais).slice(0,40)}
+  if(slot.img){delete o.tabela;o.imagem={id:slot.img.id,src:slot.img.src,w:slot.img.w,h:slot.img.h,credito:slot.img.cred||'',alt:String(q.descricao_imagem||'').slice(0,200),up:true}}
   if(m.tipo==='soma'){
     if(!Array.isArray(q.proposicoes)||q.proposicoes.length!==5)return null;
     o.proposicoes=q.proposicoes.map(p=>({texto:String(p&&p.texto||''),correta:!!(p&&p.correta)}));
@@ -590,9 +731,9 @@ function clean(q,slot){
   }
   return o;
 }
-async function ask(slots,avoid){
+async function ask(slots,avoid,img){
   ctrl=new AbortController();
-  const body=JSON.stringify({prompt:montarPrompt(slots,avoid)});
+  const body=JSON.stringify(img?{prompt:montarPrompt(slots,avoid,img),imagens:[img.src]}:{prompt:montarPrompt(slots,avoid)});
   let v=null,pediu=false;
   for(let t=0;t<10;t++){
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','x-senha':getSenha()},body,signal:ctrl.signal});
@@ -615,6 +756,21 @@ async function ask(slots,avoid){
   const arr=Array.isArray(v)?v:(v&&v.questoes)||[];
   return arr.map((q,k)=>{const n=Number(q&&q.n);const sl=(n>=1&&n<=slots.length)?slots[n-1]:slots[k];return clean(q,sl)}).filter(Boolean);
 }
+async function enrich(q){
+  try{
+    if(q._band){const b=await bandeira(q._band);if(b)q.imagem={id:uid(),...b,credito:'Bandeira'+(q._pais?' de '+q._pais:'')}}
+    else if(q._foto){const r=await fetch('/api/foto?q='+encodeURIComponent(q._foto));const j=await r.json();
+      const L=(j&&j.fotos||[]).slice(0,4);if(L.length){q.fotoOpcoes=L;q.fotoSel=0;await escolherFoto(q,0)}}
+  }catch(e){}
+  delete q._band;delete q._foto;delete q._pais;
+}
+async function escolherFoto(q,k){
+  if(k<0){q.imagem=null;q.fotoSel=-1;return}
+  const f=q.fotoOpcoes&&q.fotoOpcoes[k];if(!f)return;
+  const o=await urlParaDataURL(f.thumb,760);q.imagem={id:uid(),...o,credito:`Foto: ${f.autor||'autor desconhecido'} / Wikimedia Commons${f.licenca?' ('+f.licenca+')':''}`};q.fotoSel=k;
+}
+const ordenar=qs=>qs.map((q,k)=>[q,k]).sort((a,b)=>(DORDER.indexOf(a[0].disciplina)-DORDER.indexOf(b[0].disciplina))||(a[1]-b[1])).map(x=>x[0]);
+function modeloPara(d,r){const M=S.modelos,lv=nivel(S.serie);for(let t=0;t<M.length;t++){const c=M[(r+t)%M.length];if(!MODELOS[c].soMat||d==='Matemática')return c}return M.find(x=>!MODELOS[x].soMat)||(lv==='EM'?'enem':'saeb')}
 function warn(t){const w=$('warn');w.textContent=t||'';w.style.display=t?'block':'none'}
 function setBusy(b){busy=b;$('gerar').disabled=b;$('stop').hidden=!b;$('gerar').textContent=b?'Gerando…':'Gerar'}
 function errMsg(e){
@@ -631,9 +787,19 @@ async function gerar(){
   const vazias=S.disc.filter(d=>!pool(d).length);
   if(vazias.length){warn('Sem conteúdos marcados em: '+vazias.join(', ')+'.');return}
   warn('');
-  const slots=planSlots(S.qtd),B=5,fresh=[];
-  pend=slots;setBusy(true);S.qSerie=S.serie;S.questoes=[];S.exemplo=false;setTab('prova');render();
+  const ds=discsDaSerie(),imgs=S.imgs.filter(m=>ds.includes(m.disc)),nI=imgs.reduce((t,m)=>t+(+m.n||1),0);
+  if(nI>S.qtd){warn(`As imagens pedem ${nI} questões, mais que o total de ${S.qtd}. Aumente a quantidade no passo 6.`);return}
+  let ri=0;const islots=imgs.map(m=>Array.from({length:+m.n||1},()=>({disciplina:m.disc,modelo:modeloPara(m.disc,ri++),topico:null,img:m})));
+  const slots=planSlots(S.qtd-nI),B=5,fresh=[];
+  pend=[...islots.flat(),...slots];setBusy(true);S.qSerie=S.serie;S.questoes=[];S.exemplo=false;setTab('prova');render();
   try{
+    for(let a=0;a<islots.length&&busy;a++){
+      status(`Lendo a imagem ${a+1} de ${islots.length} e escrevendo as questões…`,fresh.length/pend.length);
+      let got=[];
+      try{got=await ask(islots[a],fresh.map(q=>q.conteudo).filter(Boolean),islots[a][0].img)}
+      catch(e){if(!busy||e&&(e.code==='senha'||e.code==='rate_limited'||e.name==='AbortError'))throw e;warn('Uma das imagens não pôde ser lida pela IA'+(e&&e.message?` (${e.message})`:'')+'.')}
+      fresh.push(...got);S.questoes=ordenar(fresh);render();
+    }
     for(let i=0;i<slots.length&&busy;i+=B){
       const part=slots.slice(i,i+B);
       status(`Escrevendo as questões <b>${i+1} a ${i+part.length}</b> de ${slots.length}…`,i/slots.length);
@@ -641,9 +807,11 @@ async function gerar(){
       try{got=await ask(part,fresh.map(q=>q.conteudo).filter(Boolean))}
       catch(e){if(!busy||e&&(e.code==='senha'||e.code==='rate_limited'||e.name==='AbortError'))throw e;
         try{got=await ask(part,fresh.map(q=>q.conteudo).filter(Boolean))}catch(e2){warn(errMsg(e2))}}
-      fresh.push(...got);S.questoes=fresh.slice();render();
+      if(got.some(q=>q._band||q._foto))status('Buscando bandeiras e fotos…');
+      for(const q of got)await enrich(q);
+      fresh.push(...got);S.questoes=ordenar(fresh);render();
     }
-    if(fresh.length<slots.length&&!$('warn').textContent)warn(`Vieram ${fresh.length} de ${slots.length} questões válidas. Gere de novo ou use Trocar para completar.`);
+    if(fresh.length<pend.length&&!$('warn').textContent)warn(`Vieram ${fresh.length} de ${pend.length} questões válidas. Gere de novo ou use Trocar para completar.`);
   }catch(e){const t=busy?errMsg(e):'';if(t)warn(t);if(e&&e.code==='senha'&&!fresh.length){S.questoes=EXEMPLO.map(q=>JSON.parse(JSON.stringify(q)));S.qSerie='EM1';S.exemplo=true}}
   pend=null;setBusy(false);render();save();
 }
@@ -651,8 +819,9 @@ async function trocar(i){
   if(busy)return;const q=S.questoes[i];if(!q)return;
   const el=document.querySelector(`.q[data-i="${i}"]`);el&&el.classList.add('busy');
   setBusy(true);status(`Reescrevendo a questão <b>${pad(i+1)}</b>…`);warn('');
-  const slot={disciplina:q.disciplina,modelo:q.modelo,topico:q.conteudo?{t:q.conteudo}:null};
-  try{const got=await ask([slot],S.questoes.filter((x,k)=>k!==i).map(x=>x.conteudo).filter(Boolean));if(got[0])S.questoes[i]=got[0];else warn('A nova versão veio incompleta. Tente outra vez.')}
+  const im=q.imagem&&q.imagem.up?{id:q.imagem.id,src:q.imagem.src,w:q.imagem.w,h:q.imagem.h,cred:q.imagem.credito}:null;
+  const slot={disciplina:q.disciplina,modelo:q.modelo,topico:q.conteudo?{t:q.conteudo}:null,img:im};
+  try{const got=await ask([slot],S.questoes.filter((x,k)=>k!==i).map(x=>x.conteudo).filter(Boolean),im);if(got[0]){await enrich(got[0]);S.questoes[i]=got[0]}else warn('A nova versão veio incompleta. Tente outra vez.')}
   catch(e){const t=errMsg(e);if(t)warn(t)}
   setBusy(false);render();save();
 }
@@ -668,7 +837,7 @@ function versions(){
     if(v>0){
       const r=rng(9301*(v+1)+qs.length);
       const groups=DORDER.concat(['']).map(d=>qs.filter(q=>(DORDER.includes(q.disciplina)?q.disciplina:'')===d));
-      qs=groups.flatMap(g=>shuffle(g,r));
+      qs=groups.flatMap(g=>{const U=[];g.forEach(q=>{const L=U[U.length-1];if(L&&q.imagem&&q.imagem.id&&L[L.length-1].imagem&&L[L.length-1].imagem.id===q.imagem.id)L.push(q);else U.push([q])});return shuffle(U,r).flat()});
       qs=qs.map(q=>{if(MQ(q).tipo!=='mc')return q;const idx=shuffle(q.alternativas.map((_,k)=>k),r);return {...q,alternativas:idx.map(k=>q.alternativas[k]),correta:idx.indexOf(q.correta)}});
     }
     out.push({cad,qs});
@@ -688,7 +857,7 @@ function docHTML(){
     body+=`<section class="pg${vi?' br':''}"><div class="cv" style="background:${cc};color:${ci};${cn==='branco'?'border:2px solid #000':''}"><div><b>${esc(T.t)}</b><span>Caderno ${cn.toUpperCase()}${T.sub?' · Estilo '+esc(T.sub):''}</span></div><div class="es">${LOGO()?`<img src="${LOGO()}" alt="" style="height:44px;background:#fff;border-radius:6px;padding:3px;margin-left:10px;float:right">`:''}${esc(S.escola)}${S.prof?'<br>Prof.: '+esc(S.prof):''}</div></div>`
      +`<table class="id"><tr><td style="width:60%">Nome</td><td>Turma ${esc(S.turma)}</td><td>Data ${esc(dt)}</td></tr></table>`
      +`<ol class="in">${instrucoes(v.qs).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`
-     +`<div class="cols">${v.qs.map((q,i)=>`<div class="q"><h4>QUESTÃO ${pad(i+1)}</h4>${q.texto_base?`<p class="tb">${esc(q.texto_base)}</p>`:''}${q.fonte?`<p class="fo">${esc(q.fonte)}</p>`:''}<p class="en">${esc(q.enunciado)}</p>${altList(q)}</div>`).join('')}</div></section>`;
+     +`<div class="cols">${((G)=>v.qs.map((q,i)=>`<div class="q">${G[i]?`<div class="sec"><span>${esc(G[i].nome)}</span><small>${secTxt(G[i])}</small></div>`:''}<h4>QUESTÃO ${pad(i+1)}</h4>${q.texto_base?`<p class="tb">${esc(q.texto_base)}</p>`:''}${q.fonte?`<p class="fo">${esc(q.fonte)}</p>`:''}${figHTML(q,i,v.qs,false)}${tabHTML(q.tabela,i,false)}<p class="en">${esc(q.enunciado)}</p>${altList(q)}</div>`).join(''))(grupos(v.qs))}</div></section>`;
     if(S.car){
       body+=`<section class="pg br"><h2>Cartão-resposta · Caderno ${cn.toUpperCase()}</h2><p class="sub">${esc(S.escola)} · Nome: ________________________________ Turma: ______</p><div class="card">${v.qs.map((q,i)=>MQ(q).tipo==='soma'
         ?`<div class="cr"><b>${pad(i+1)}</b><span class="bx"></span><span class="bx"></span></div>`
@@ -707,7 +876,7 @@ function docHTML(){
 .id{width:100%;border-collapse:collapse;font:9pt Arial,sans-serif}.id td{border:1.2px solid #000;border-top:0;padding:3px 6px 14px;vertical-align:top}
 .in{font:9pt/1.4 Arial,sans-serif;border:1px solid #888;padding:6px 8px 6px 24px;margin:8px 0 12px}
 .cols{column-count:2;column-gap:8mm;column-rule:1px solid #000}.q{break-inside:avoid;margin-bottom:12px}
-h4{font:bold 10.5pt Arial,sans-serif;margin:0 0 4px}.tb,.en{white-space:pre-wrap;margin:0 0 4px}.fo{font-size:8.5pt;text-align:right;font-style:italic;margin:0 0 6px}.a{padding-left:2em;text-indent:-2em;margin:2px 0}.a b{font-family:Arial,sans-serif;display:inline-block;width:2em;text-indent:0}
+h4{font:bold 10.5pt Arial,sans-serif;margin:0 0 4px}.fig{text-align:center;margin:4px 0 6px;break-inside:avoid}.fig img,.fig svg{max-width:100%;max-height:75mm;height:auto}.fig .cr{font-size:8pt;font-style:italic;text-align:right}.fig .ve{font:9pt Arial,sans-serif;font-style:italic}.tw{margin:4px 0 6px;break-inside:avoid}.tt{font:bold 9pt Arial,sans-serif;text-align:center;margin-bottom:2px}.dt{border-collapse:collapse;width:100%;font:9pt Arial,sans-serif}.dt th,.dt td{border:1px solid #000;padding:2px 4px;text-align:center}.dt th{background:#e6e6e6;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sec{display:flex;justify-content:space-between;background:#000;color:#fff;font:bold 10pt Arial,sans-serif;padding:4px 8px;margin:0 0 8px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sec small{font-weight:normal;text-transform:none}.tb,.en{white-space:pre-wrap;margin:0 0 4px}.fo{font-size:8.5pt;text-align:right;font-style:italic;margin:0 0 6px}.a{padding-left:2em;text-indent:-2em;margin:2px 0}.a b{font-family:Arial,sans-serif;display:inline-block;width:2em;text-indent:0}
 h2{font:bold 15pt Arial,sans-serif;margin:0 0 6px}h3{font:bold 12pt Arial,sans-serif;margin:16px 0 6px}.sub{font:10pt Arial,sans-serif;margin:0 0 12px}
 .card{column-count:3;column-gap:8mm;font:10pt Arial,sans-serif}.cr{display:flex;align-items:center;gap:6px;margin:0 0 6px;break-inside:avoid}.cr b{width:2em}.bo{width:20px;height:20px;border:1.3px solid #000;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:8pt}.bx{width:22px;height:24px;border:1.3px solid #000;display:inline-block}
 .gg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 10px;font:11pt Arial,sans-serif}.gg span{border-bottom:1px dotted #999;padding:2px 0}.rs{font-size:10pt;padding-left:24px}.rs li{margin:4px 0}
@@ -724,6 +893,8 @@ function loadPDF(){return jsLoad||(jsLoad=new Promise((ok,no)=>{const s=document
 
 async function buildPDF(){
   const {jsPDF}=await loadPDF();
+  const gpng=new Map();
+  for(const q of S.questoes){if(q.grafico){const k=JSON.stringify(q.grafico);if(!gpng.has(k)){try{gpng.set(k,await svgParaPNG(svgGraf(q.grafico)))}catch(e){}}}}
   const V=versions(),doc=new jsPDF({unit:'mm',format:'a4'}),T=tituloDe(S.questoes);
   const PW=210,PH=297,MG=13,GAP=7,CW=(PW-2*MG-GAP)/2,dt=S.data?S.data.split('-').reverse().join('/'):'';
   let first=true;
@@ -748,10 +919,24 @@ async function buildPDF(){
     const para=(txt,size,ind=0,lead='')=>{doc.setFont('times','normal');doc.setFontSize(size);
       const lh=size*.3528*1.32;const ls=doc.splitTextToSize(san(txt),CW-ind);
       ls.forEach((l,k)=>{need(lh);if(k===0&&lead){doc.setFont('helvetica','bold');doc.text(lead,X(),y+lh*.78);doc.setFont('times','normal')}doc.text(l,X()+ind,y+lh*.78);y+=lh})};
+    const GP=grupos(v.qs);
     v.qs.forEach((q,i)=>{
+      if(GP[i]){need(24);doc.setFillColor(17,17,17);doc.rect(X(),y,CW,6.5,'F');doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text(san(GP[i].nome.toUpperCase()),X()+2,y+4.4);doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.text(san(secTxt(GP[i])),X()+CW-2,y+4.4,{align:'right'});doc.setTextColor(0);y+=9.5}
       need(14);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(san('QUESTÃO '+pad(i+1)),X(),y+3.5);y+=5.2;
       if(q.texto_base)para(q.texto_base,9.5);
       if(q.fonte){doc.setFont('times','italic');doc.setFontSize(7.5);need(3.5);doc.text(san(q.fonte),X()+CW,y+2.6,{align:'right'});y+=4}
+      const img=(o,cred)=>{if(!o)return;let w=CW,h=w*o.h/o.w;if(h>70){h=70;w=h*o.w/o.h}need(h+(cred?4:1));
+        try{doc.addImage(o.src,/^data:image\/png/.test(o.src)?'PNG':'JPEG',X()+(CW-w)/2,y,w,h,undefined,'FAST')}catch(e){}y+=h+1;
+        if(cred){doc.setFont('times','italic');doc.setFontSize(7.5);doc.text(san(cred),X()+CW,y+2.4,{align:'right'});y+=3.5}y+=1};
+      if(q.grafico)img(gpng.get(JSON.stringify(q.grafico)),'');
+      if(q.imagem){const pv=i>0&&v.qs[i-1].imagem&&q.imagem.id&&v.qs[i-1].imagem.id===q.imagem.id;
+        if(pv)para('Considere a imagem da questão '+pad(i)+'.',8.5);else img(q.imagem,q.imagem.credito)}
+      if(q.tabela){const t=q.tabela,nc=t.cabecalho.length,cw=CW/nc,fs=8,lh=fs*.3528*1.25;
+        if(t.titulo){doc.setFont('helvetica','bold');doc.setFontSize(8);const tl=doc.splitTextToSize(san(t.titulo),CW);need(tl.length*lh+2);tl.forEach(l=>{doc.text(l,X()+CW/2,y+lh*.8,{align:'center'});y+=lh});y+=.8}
+        const row=(cells,head)=>{doc.setFont('helvetica',head?'bold':'normal');doc.setFontSize(fs);const ls=cells.map(c=>doc.splitTextToSize(san(c),cw-2));const h=Math.max(...ls.map(x=>x.length))*lh+2;need(h);
+          if(head){doc.setFillColor(230,230,230);doc.rect(X(),y,CW,h,'F')}
+          ls.forEach((x,k)=>{doc.rect(X()+k*cw,y,cw,h);x.forEach((l,n)=>doc.text(l,X()+k*cw+cw/2,y+1+lh*.8+n*lh,{align:'center'}))});y+=h};
+        y+=.8;row(t.cabecalho,true);t.linhas.forEach(l=>row(l,false));y+=1.5}
       y+=.8;para(q.enunciado,9.5);y+=.6;
       if(MQ(q).tipo==='soma')q.proposicoes.forEach((p,j)=>para(p.texto,9.5,7,pad(VALS[j])+')'));
       else q.alternativas.forEach((a,j)=>para(a,9.5,5,MQ(q).letras[j]+')'));
@@ -782,7 +967,7 @@ async function buildPDF(){
 }
 function plain(){
   const T=tituloDe(S.questoes);
-  return `${T.t} · ${S.escola}\n\n`+S.questoes.map((q,i)=>`QUESTÃO ${pad(i+1)} (${MQ(q).nome} · ${q.disciplina})\n${q.texto_base?q.texto_base+'\n':''}${q.fonte?q.fonte+'\n':''}${q.enunciado}\n`+(MQ(q).tipo==='soma'?q.proposicoes.map((p,j)=>`${pad(VALS[j])}) ${p.texto}`):q.alternativas.map((a,j)=>`${MQ(q).letras[j]}) ${a}`)).join('\n')).join('\n\n')
+  return `${T.t} · ${S.escola}\n\n`+((G)=>S.questoes.map((q,i)=>`${G[i]?'== '+G[i].nome.toUpperCase()+' ==\n\n':''}QUESTÃO ${pad(i+1)} (${MQ(q).nome} · ${q.disciplina})\n${q.texto_base?q.texto_base+'\n':''}${q.fonte?q.fonte+'\n':''}${q.tabela?(q.tabela.titulo?q.tabela.titulo+'\n':'')+[q.tabela.cabecalho,...q.tabela.linhas].map(l=>l.join('\t')).join('\n')+'\n':''}${q.enunciado}\n`+(MQ(q).tipo==='soma'?q.proposicoes.map((p,j)=>`${pad(VALS[j])}) ${p.texto}`):q.alternativas.map((a,j)=>`${MQ(q).letras[j]}) ${a}`)).join('\n')).join('\n\n'))(grupos(S.questoes))
     +(S.gab?'\n\nGABARITO\n'+S.questoes.map((q,i)=>`${pad(i+1)} ${ans(q)}${q.bncc?' · BNCC '+q.bncc:''}${S.res&&q.resolucao?' · '+q.resolucao:''}`).join('\n'):'');
 }
 const fname=ext=>`simulado-${(S.qSerie||'').toLowerCase()}-${S.questoes.length}q${S.data?'-'+S.data:''}.${ext}`;
@@ -822,6 +1007,14 @@ $('qtd').addEventListener('input',e=>{S.qtd=+e.target.value;$('qtdv').textConten
 $('temas').addEventListener('input',e=>{S.temas=e.target.value;save()});
 for(const k of ['escola','prof','turma','data','dur'])$(k).addEventListener('input',e=>{S[k]=e.target.value;render();if(k==='escola')paintSteps();save()});
 [['optGab','gab'],['optRes','res'],['optCar','car'],['showAns','showAns']].forEach(([id,k])=>$(id).addEventListener('change',e=>{S[k]=e.target.checked;render();paintSteps();save()}));
+[['visGraf','graf'],['visBand','band'],['visFoto','foto']].forEach(([id,k])=>$(id).addEventListener('change',e=>{S.vis={...S.vis,[k]:e.target.checked};paintSteps();save()}));
+$('imgIn').addEventListener('change',async e=>{const fs=[...(e.target.files||[])].slice(0,8);e.target.value='';
+  for(const f of fs){try{const o=await lerImagem(f,1024);S.imgs.push({id:uid(),...o,disc:S.disc[0]||discsDaSerie()[0]||'Língua Portuguesa',n:1,cred:''})}catch(er){warn('Não consegui ler uma das imagens.')}}
+  paintImgs();paintSteps();save()});
+$('imgList').addEventListener('change',e=>{const c=e.target.closest('[data-im]'),f=e.target.dataset.f;if(!c||!f)return;const m=S.imgs[+c.dataset.im];if(!m)return;
+  if(f==='n')m.n=+e.target.value;else if(f==='disc')m.disc=e.target.value;else m.cred=e.target.value;paintImgs();paintSteps();save()});
+$('imgList').addEventListener('input',e=>{if(e.target.dataset.f!=='cred')return;const c=e.target.closest('[data-im]');const m=S.imgs[+c.dataset.im];if(m){m.cred=e.target.value;save()}});
+$('imgList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;S.imgs.splice(+b.dataset.rm,1);paintImgs();paintSteps();save()});
 $('steps').addEventListener('click',e=>{const h=e.target.closest('.sh');if(!h)return;const n=+h.closest('.step').dataset.step;openStep=openStep===n?0:n;paintSteps()});
 function setTab(t){const w=$('wrap');w.classList.toggle('t-cfg',t==='cfg');w.classList.toggle('t-prova',t==='prova');document.querySelectorAll('#mtabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t))}
 $('mtabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){setTab(b.dataset.tab);window.scrollTo(0,0)}});
@@ -838,11 +1031,21 @@ $('sheet').addEventListener('input',e=>{
   const el=e.target.closest('[data-k]');if(!el)return;
   const [i,f,j]=el.dataset.k.split('.'),q=S.questoes[+i];if(!q)return;
   const val=el.innerText.replace(/\n$/,'');
-  if(f==='alternativas')q.alternativas[+j]=val;else if(f==='proposicoes')q.proposicoes[+j].texto=val;else q[f]=val;
+  if(f==='alternativas')q.alternativas[+j]=val;else if(f==='proposicoes')q.proposicoes[+j].texto=val;
+  else if(f==='imagem'&&q.imagem){q.imagem.credito=val}
+  else if(f==='tabela'&&q.tabela){if(j==='t')q.tabela.titulo=val;else if(j[0]==='h')q.tabela.cabecalho[+j.slice(1)]=val;else{const [r,c]=j.split('_');q.tabela.linhas[+r][+c]=val}}
+  else q[f]=val;
   save();
 });
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=+b.dataset.i;
-  if(b.dataset.act==='del'){S.questoes.splice(i,1);render();save()}else trocar(i)});
+  const a=b.dataset.act,q=S.questoes[i];
+  if(a==='del'){S.questoes.splice(i,1);render();save()}
+  else if(a==='rmimg'){if(q){q.imagem=null;if(q.fotoOpcoes)q.fotoSel=-1}render();save()}
+  else if(a==='rmgraf'){if(q)delete q.grafico;render();save()}
+  else if(a==='foto'){if(q)escolherFoto(q,+b.dataset.k).then(()=>{render();save()}).catch(()=>warn('Não consegui carregar essa foto.'))}
+  else if(a==='swap')trocar(i)});
+$('sheet').addEventListener('change',e=>{const f=e.target.closest('input[data-up]');if(!f||!f.files||!f.files[0])return;const q=S.questoes[+f.dataset.up];if(!q)return;
+  lerImagem(f.files[0],1024).then(o=>{q.imagem={id:uid(),...o,credito:''};render();save()}).catch(()=>warn('Não consegui ler essa imagem.'))});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(plain());status('<b>Texto copiado.</b> Cole no Word ou no Google Docs.')}catch(e){warn('O navegador não permitiu copiar.')}});
 $('dlPdf').addEventListener('click',e=>baixar('pdf',e.currentTarget));
 $('dlHtml').addEventListener('click',e=>baixar('html',e.currentTarget));
