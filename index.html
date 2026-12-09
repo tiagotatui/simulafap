@@ -547,7 +547,7 @@ function slotTxt(s,i){
   if(t&&t.e&&t.e.length)x+=` | Habilidades da Matriz do ENEM: ${t.e.join(', ')}`;
   return x;
 }
-function prompt(slots,avoid){
+function montarPrompt(slots,avoid){
   const lv=nivel(S.serie),us=[...new Set(slots.map(s=>s.modelo))];
   const temSoma=us.includes('uem'),temMc=us.some(k=>MODELOS[k].tipo==='mc');
   const ex=[];
@@ -592,7 +592,7 @@ function clean(q,slot){
 }
 async function ask(slots,avoid){
   ctrl=new AbortController();
-  const body=JSON.stringify({prompt:prompt(slots,avoid)});
+  const body=JSON.stringify({prompt:montarPrompt(slots,avoid)});
   let v=null,pediu=false;
   for(let t=0;t<10;t++){
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','x-senha':getSenha()},body,signal:ctrl.signal});
